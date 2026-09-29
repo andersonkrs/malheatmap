@@ -104,7 +104,7 @@ accessories:
     options:
       cpus: 1.5
       memory: 3g
-      pids-limit: 400
+      pids-limit: 1000
       shm-size: "2gb"
       log-driver: json-file
       log-opt: max-size=10m
