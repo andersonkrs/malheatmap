@@ -74,6 +74,7 @@ end
 group :test do
   gem "capybara"
   gem "cuprite"
+  gem "minitest", "~> 5.25"
   gem "mocha"
   gem "simplecov", "~> 0.17.1", require: false # https://github.com/codeclimate/test-reporter/issues/413
   gem "vcr"

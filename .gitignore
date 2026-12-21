@@ -59,8 +59,10 @@ config/credentials/production.key
 .env
 .env.*
 
-/fnox.production.toml
+/fnox.toml
 
 *.DS_Store
 
 /config/credentials/production.key
+/fnox.local.toml
+/mise.local.toml
