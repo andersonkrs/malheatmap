@@ -12,7 +12,7 @@ class Images::CalendarsControllerTest < ActionDispatch::IntegrationTest
     assert_not @user.signature.attached?
 
     assert_enqueued_with(job: User::CalendarImages::GenerateJob) do
-      get "/users/#{@user.username}/images/calendar"
+      get images_calendar_path(username: @user.username)
     end
 
     assert_response :not_found
@@ -23,7 +23,7 @@ class Images::CalendarsControllerTest < ActionDispatch::IntegrationTest
       io: StringIO.new("png"), filename: "calendar.png", content_type: "image/png"
     )
 
-    get "/users/#{@user.username}/images/calendar"
+    get images_calendar_path(username: @user.username)
 
     assert_response :redirect
   end
