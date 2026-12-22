@@ -3,7 +3,6 @@ class BrowserSession
     Ferrum::DeadBrowserError,
     Ferrum::TimeoutError,
     Ferrum::ProcessTimeoutError,
-    Ferrum::PendingConnectionsError,
     Ferrum::JavaScriptError,
     Socket::ResolutionError,
     Errno::ECONNREFUSED,
@@ -20,7 +19,7 @@ class BrowserSession
   def quit
     if browser
       Rails.logger.info "Quitting browser process #{browser&.process&.pid}"
-      browser.reset
+      browser.contexts.reset
       browser.quit
     end
   end
