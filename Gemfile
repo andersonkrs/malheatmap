@@ -42,7 +42,8 @@ gem "importmap-rails"
 gem "propshaft"
 
 # Media handler
-gem "image_processing"
+gem "image_processing", "~> 2.3"
+gem "ruby-vips"
 
 # Visibility
 gem "lograge"
