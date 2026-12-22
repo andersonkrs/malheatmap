@@ -11,6 +11,8 @@ idiomatic_version_file_enable_tools = ["ruby"]
 pkl = "latest"
 arbitre = "latest"
 shellcheck = "latest"
+oxlint = "latest"
+"aqua:oxc-project/oxc/oxfmt" = "latest"
 
 [tasks.lint]
 description = "Run every lint check on the whole repository"

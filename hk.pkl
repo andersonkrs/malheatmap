@@ -7,6 +7,17 @@ local lint = new Mapping<String, Step> {
     check = "bundle exec rubocop --force-exclusion {{files}}"
     fix = "bundle exec rubocop --force-exclusion --autocorrect {{files}}"
   }
+  ["oxfmt"] {
+    glob = "app/javascript/**/*.js"
+    check = "oxfmt --check {{files}}"
+    fix = "oxfmt {{files}}"
+  }
+  ["oxlint"] {
+    glob = "app/javascript/**/*.js"
+    depends = List("oxfmt")
+    check = "oxlint --deny-warnings {{files}}"
+    fix = "oxlint --deny-warnings --fix {{files}}"
+  }
   ["arbitre"] {
     glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml", ".github/dependabot.yml", ".github/arbitre.yaml")
     check = "arbitre --strict-exit"

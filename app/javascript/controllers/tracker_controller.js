@@ -3,12 +3,12 @@ import { Controller } from '@hotwired/stimulus'
 // Helper for tracking events on elements
 export default class extends Controller {
   static values = {
-    eventName: { type: String, default: "Click" },
-    eventSource: { type: String, default: "" }
+    eventName: { type: String, default: 'Click' },
+    eventSource: { type: String, default: '' }
   }
 
   connect() {
-    if (this.eventSourceValue === "") {
+    if (this.eventSourceValue === '') {
       const metaTag = document.querySelector("meta[name='tracker-source']")
 
       if (metaTag && metaTag.content) {
@@ -20,7 +20,7 @@ export default class extends Controller {
   sendEvent(event) {
     if (!window._paq) return
 
-    let events = this.eventNameValue.split(";")
+    let events = this.eventNameValue.split(';')
     if (events.length === 0) return
 
     if (this.eventSourceValue) {

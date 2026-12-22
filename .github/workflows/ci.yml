@@ -74,6 +74,29 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+  lint_js:
+    name: lint_js
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install linters
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: oxlint aqua:oxc-project/oxc/oxfmt
+
+      - name: Check JavaScript formatting
+        run: mise exec aqua:oxc-project/oxc/oxfmt -- oxfmt --check app/javascript
+
+      - name: Lint JavaScript
+        run: mise exec oxlint -- oxlint --deny-warnings -f github app/javascript
+
   lint_actions:
     name: lint_actions
     permissions:
