@@ -76,6 +76,7 @@ jobs:
         env:
           RAILS_ENV: test
           REDIS_URL: redis://localhost:6379/0
+          RAILS_MASTER_KEY: ${{ secrets.RAILS_TEST_MASTER_KEY }}
         run: bin/rails db:create db:schema:load db:fixtures:load test test:system
 
       - name: Keep screenshots from failed system tests
