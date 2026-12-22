@@ -1,0 +1,17 @@
+[settings.proxy]
+enable = true
+https = false
+port = 8080
+auto_trust = false
+sync_hosts = false
+dns = false
+
+[daemons.web]
+run = "fnox exec --profile development -- /home/koba/.local/bin/mise exec -- bin/rails server -b 127.0.0.1"
+port = 3411
+ready_port = 3411
+dir = "."
+
+[daemons.web.env]
+PORT = "3411"
+RAILS_ENV = "development"
