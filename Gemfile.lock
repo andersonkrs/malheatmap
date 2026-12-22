@@ -210,12 +210,12 @@ GEM
       net-smtp
     marcel (1.1.0)
     matrix (0.4.2)
-    mechanize (2.12.0)
+    mechanize (2.14.3)
       addressable (~> 2.8)
       base64
       domain_name (~> 0.5, >= 0.5.20190701)
       http-cookie (~> 1.0, >= 1.0.3)
-      mime-types (~> 3.0)
+      mime-types (~> 3.3)
       net-http-digest_auth (~> 1.4, >= 1.4.1)
       net-http-persistent (>= 2.5.2, < 5.0.dev)
       nkf
