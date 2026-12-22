@@ -10,7 +10,7 @@ gem "bootsnap", require: false
 gem "puma"
 
 # Drivers
-gem "sqlite3", "~> 2.1.0"
+gem "sqlite3", "~> 2.10.2"
 gem "redis", ">= 4.0.1"
 
 # SSL, HTTP2
