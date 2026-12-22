@@ -2,3 +2,16 @@
 FNOX_PROFILE = "development"
 _.path = ["./bin"]
 _.file = ".env"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]
+
+[tools]
+"packslip:github.com/jdx/hk" = "latest"
+pkl = "latest"
+arbitre = "latest"
+shellcheck = "latest"
+
+[tasks.lint]
+description = "Run every lint check on the whole repository"
+run = "hk check --all"

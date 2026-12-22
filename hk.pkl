@@ -1,0 +1,33 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+
+local lint = new Mapping<String, Step> {
+  ["rubocop"] {
+    glob = List("**/*.rb", "**/*.rake", "**/*.ru", "Gemfile", "Rakefile")
+    exclude = List("db/*schema.rb", "vendor/**")
+    check = "bundle exec rubocop --force-exclusion {{files}}"
+    fix = "bundle exec rubocop --force-exclusion --autocorrect {{files}}"
+  }
+  ["arbitre"] {
+    glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml", ".github/dependabot.yml", ".github/arbitre.yaml")
+    check = "arbitre --strict-exit"
+    fix = "arbitre --fix --strict-exit"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stage = true
+    steps = lint
+  }
+  ["fix"] {
+    fix = true
+    steps = lint
+  }
+  ["check"] {
+    steps = lint
+  }
+  ["pre-push"] {
+    steps = lint
+  }
+}
