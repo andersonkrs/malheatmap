@@ -48,4 +48,31 @@ class User::PeriodicMALSyncJobTest < ActiveJob::TestCase
       at: User::Deactivatable::DEACTIVATION_BUFFER.from_now.noon
     )
   end
+
+  test "retries MAL communication errors with increasing waits and discards after the last attempt" do
+    user = User.create!(username: "john-bass", mal_synced_at: 1.day.ago)
+
+    fake_pipeline = mock(:fake_pipeline)
+    fake_pipeline.stubs(:execute!).raises(MAL::Errors::CommunicationError.new("Code: 405"))
+    User.any_instance.stubs(:crawler_pipeline).returns(fake_pipeline)
+
+    freeze_time
+
+    User::PeriodicMALSyncJob.perform_later(user)
+
+    previous_wait = 0
+
+    10.times do
+      perform_enqueued_jobs only: User::PeriodicMALSyncJob
+
+      wait = enqueued_jobs.last[:at] - Time.current.to_f
+
+      assert_operator wait, :>, previous_wait
+      previous_wait = wait
+    end
+
+    assert_no_enqueued_jobs only: User::PeriodicMALSyncJob do
+      perform_enqueued_jobs only: User::PeriodicMALSyncJob
+    end
+  end
 end

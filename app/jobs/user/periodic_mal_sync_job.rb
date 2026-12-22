@@ -12,9 +12,8 @@ class User::PeriodicMALSyncJob < ApplicationJob
     user.schedule_deactivation(reason: error.message)
   end
 
-  rescue_from MAL::Errors::CommunicationError do |exception|
-    Rails.error.report(exception)
-    retry_job(wait: 5.minutes)
+  retry_on MAL::Errors::CommunicationError, attempts: 11, wait: :polynomially_longer, report: true do |job, error|
+    Rails.logger.warn("Discarding #{job.class.name} after #{job.executions} attempts due to #{error.class}")
   end
 
   def perform(user)
