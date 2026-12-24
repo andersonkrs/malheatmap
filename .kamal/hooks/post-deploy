@@ -1,0 +1,30 @@
+#!/bin/sh
+
+api="${SENTRY_API_URL:-https://us.sentry.io/api/0}/organizations/anderson-macedo/releases"
+
+if [ -z "$SENTRY_AUTH_TOKEN" ]; then
+  echo "SENTRY_AUTH_TOKEN is empty, deployment not recorded in Sentry" >&2
+  exit 0
+fi
+
+post() {
+  printf 'Authorization: Bearer %s\n' "$SENTRY_AUTH_TOKEN" |
+    curl --silent --show-error --fail-with-body --max-time 20 --output /dev/null \
+      --header @- --json "$2" "$1"
+}
+
+finished=$(date -u +%s)
+started=$((finished - ${KAMAL_RUNTIME:-0}))
+
+release=$(jq -n --arg version "$KAMAL_VERSION" \
+  '{version: $version, projects: ["malheatmap"]}')
+deploy=$(jq -n --argjson started "$started" --argjson finished "$finished" \
+  '{environment: "production", dateStarted: ($started | todate), dateFinished: ($finished | todate)}')
+
+if post "$api/" "$release" && post "$api/$KAMAL_VERSION/deploys/" "$deploy"; then
+  echo "Recorded deployment of $KAMAL_VERSION in Sentry"
+else
+  echo "Could not record deployment of $KAMAL_VERSION in Sentry" >&2
+fi
+
+exit 0
