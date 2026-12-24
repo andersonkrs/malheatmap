@@ -29,5 +29,12 @@ Rails.application.routes.draw do
 
   mount MissionControl::Jobs::Engine, at: "/jobs"
   mount Blazer::Engine, at: "/blazer"
-  mount Yabeda::Prometheus::Exporter => "/metrics"
+
+  metrics = Rack::Auth::Basic.new(Yabeda::Prometheus::Exporter, "metrics") do |username, password|
+    expected = Rails.application.credentials.health_check
+
+    ActiveSupport::SecurityUtils.secure_compare(username, expected[:username]) &
+      ActiveSupport::SecurityUtils.secure_compare(password, expected[:password])
+  end
+  mount metrics => "/metrics"
 end

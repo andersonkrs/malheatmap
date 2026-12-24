@@ -21,3 +21,7 @@ Yabeda.configure do
     counter :total, comment: "MAL user syncs by final result", tags: [:result]
   end
 end
+
+Rails.application.config.after_initialize do
+  %w[success failure].each { |result| Yabeda.mal_sync.total.increment({ result: }, by: 0) }
+end
