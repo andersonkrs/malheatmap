@@ -1,0 +1,10 @@
+[profiles.production.providers.doppler]
+type = "doppler"
+project = "malheatmap"
+config = "prd"
+token = { secret = "DOPPLER_TOKEN" }
+daemon_cache = false
+
+[profiles.production.secrets]
+RAILS_MASTER_KEY = { provider = "doppler", value = "RAILS_MASTER_KEY_PRODUCTION" }
+SENTRY_DSN = { provider = "doppler", value = "SENTRY_DSN" }
