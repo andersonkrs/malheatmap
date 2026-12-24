@@ -28,6 +28,6 @@ Rails.application.routes.draw do
   get "/latency-check/:queue" => "latency_check#show", as: "latency_check"
 
   mount MissionControl::Jobs::Engine, at: "/jobs"
-  mount SolidErrors::Engine, at: "/errors"
   mount Blazer::Engine, at: "/blazer"
+  mount Yabeda::Prometheus::Exporter => "/metrics"
 end

@@ -21,9 +21,14 @@ gem "kamal"
 
 # Solid gems
 gem "solid_queue"
-gem "solid_errors"
 
+# Monitoring
+gem "sentry-ruby"
+gem "sentry-rails"
 gem "yabeda"
+gem "yabeda-prometheus"
+gem "cgi"
+gem "yabeda-puma-plugin"
 
 # Queue management
 gem "mission_control-jobs"

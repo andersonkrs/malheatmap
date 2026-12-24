@@ -8,7 +8,9 @@ class User::PeriodicMALSyncJobTest < ActiveJob::TestCase
 
     user = User.create!(username: "john-bass", mal_synced_at: 1.day.ago)
 
-    User::PeriodicMALSyncJob.perform_now(user)
+    assert_difference -> { Yabeda.mal_sync.total.get(result: "success").to_i }, 1 do
+      User::PeriodicMALSyncJob.perform_now(user)
+    end
   end
 
   test "does not execute pipeline when the user is not eligible" do
@@ -71,8 +73,10 @@ class User::PeriodicMALSyncJobTest < ActiveJob::TestCase
       previous_wait = wait
     end
 
-    assert_no_enqueued_jobs only: User::PeriodicMALSyncJob do
-      perform_enqueued_jobs only: User::PeriodicMALSyncJob
+    assert_difference -> { Yabeda.mal_sync.total.get(result: "failure").to_i }, 1 do
+      assert_no_enqueued_jobs only: User::PeriodicMALSyncJob do
+        perform_enqueued_jobs only: User::PeriodicMALSyncJob
+      end
     end
   end
 end
