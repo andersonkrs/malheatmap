@@ -51,6 +51,28 @@ class User::PeriodicMALSyncJobTest < ActiveJob::TestCase
     )
   end
 
+  test "counts every failed attempt as a failure and still retries" do
+    user = User.create!(username: "john-bass", mal_synced_at: 1.day.ago)
+
+    [
+      MAL::Errors::CommunicationError.new("Code: 405"),
+      MAL::Errors::ProfileNotFound.new("Profile not found"),
+      MAL::Errors::UnableToNavigateToHistoryPage.new(body: "", uri: "")
+    ].each do |error|
+      fake_pipeline = mock(:fake_pipeline)
+      fake_pipeline.stubs(:execute!).raises(error)
+      User.any_instance.stubs(:crawler_pipeline).returns(fake_pipeline)
+
+      assert_difference -> { Yabeda.mal_sync.total.get(result: "failure").to_i }, 1 do
+        assert_no_difference -> { Yabeda.mal_sync.total.get(result: "success").to_i } do
+          assert_enqueued_jobs 1, only: User::PeriodicMALSyncJob do
+            User::PeriodicMALSyncJob.perform_now(user)
+          end
+        end
+      end
+    end
+  end
+
   test "retries MAL communication errors with increasing waits and discards after the last attempt" do
     user = User.create!(username: "john-bass", mal_synced_at: 1.day.ago)
 
