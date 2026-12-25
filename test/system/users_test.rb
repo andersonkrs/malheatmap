@@ -19,4 +19,15 @@ class UsersTest < ApplicationSystemTestCase
     assert_text(/#{anime.name}/)
     assert_no_text(/#{manga.name}/)
   end
+
+  test "copying bb code shows subtle support message" do
+    visit user_url(@user)
+
+    assert_no_text("Copied! Enjoying MAL Heatmap?")
+
+    first(".copy-signature button").click
+
+    assert_text("Copied! Enjoying MAL Heatmap?")
+    assert_selector("a[href='https://www.buymeacoffee.com/andersonkrs']", text: "Buy me a coffee")
+  end
 end

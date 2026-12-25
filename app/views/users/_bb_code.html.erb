@@ -18,10 +18,14 @@
       </div>
       <div class="control copy-signature">
         <button class="button" data-action="clipboard#copy">
-          <i class="fas fa-clipboard"></i>
+          <i class="fas fa-clipboard" data-clipboard-target="icon"></i>
         </button>
       </div>
     </div>
   </div>
-  <p class="help is-secondary"><%= help %></p>
+  <p class="help is-secondary" data-clipboard-target="help"><%= help %></p>
+  <p class="help is-success is-hidden" data-clipboard-target="feedback">
+    <%= _("Copied! Enjoying MAL Heatmap?") %>
+    <%= link_to _("Buy me a coffee"), "https://www.buymeacoffee.com/andersonkrs", target: "_blank", rel: "noopener noreferrer", class: "has-text-weight-semibold" %>
+  </p>
 </div>
