@@ -37,6 +37,17 @@ class PurgeableTest < ActiveSupport::TestCase
     assert_equal false, Bucket.exists?(id: record.id)
   end
 
+  test "purge date counts from each record, not from when the class was loaded" do
+    travel_to 15.days.from_now
+
+    record = Bucket.create!(label: "mine")
+
+    assert_in_delta 10.days.from_now, record.purge_after, 5
+
+    Bucket.purge_due
+    assert_equal true, Bucket.exists?(id: record.id)
+  end
+
   test "purge after and method can be overridden" do
     record = Bucket.new(label: "mine", purge_after: 2.days.from_now)
 

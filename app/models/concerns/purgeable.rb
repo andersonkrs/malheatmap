@@ -7,7 +7,7 @@ module Purgeable
 
     config_accessor :purge_after, instance_reader: false, instance_writer: false
 
-    attribute :purge_after, :datetime, default: -> { config.purge_after }
+    attribute :purge_after, :datetime, default: -> { config.purge_after.from_now }
 
     scope :due_for_purging, -> { where(purge_after: (..Time.current)) }
 
@@ -16,7 +16,7 @@ module Purgeable
 
   class_methods do
     def purge(after:)
-      self.config.purge_after = after.from_now
+      self.config.purge_after = after
     end
 
     def purge_due(batch_size: 500)
